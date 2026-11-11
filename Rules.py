@@ -1,5 +1,7 @@
 from BaseClasses import CollectionState
-from .gamedata import GFRedDiamonds, GRRedDiamonds, HMRedDiamonds, WCRedDiamonds ,SMRedDiamonds, BWRedDiamonds, MMRedDiamonds, PSRedDiamonds
+from .gamedata import GFRedDiamonds, GRRedDiamonds, HMRedDiamonds, WCRedDiamonds, SMRedDiamonds, BWRedDiamonds, \
+    MMRedDiamonds, PSRedDiamonds, Consoles
+
 
 def has_greenhornruins(world, state: CollectionState):
     return state.has("Greenhorn Ruins Door", world.player)
@@ -144,6 +146,10 @@ def set_rules(world):
         except KeyError:
             pass
 
-    #world.get_location("Victory").access_rule = lambda state: False
-    world.multiworld.completion_condition[world.player] = lambda state: state.can_reach_location("Victory", world.player)
-    #and WwOptions.ending == SpritelingsCollected)
+    match world.options.goal.value:
+        case 0:
+            world.multiworld.completion_condition[world.player] = lambda state: state.can_reach_location("Victory", world.player)
+        case 1:
+            world.multiworld.completion_condition[world.player] = lambda state: state.has_from_list_unique(Consoles, world.player,  len(Consoles))
+        case 2:
+            world.multiworld.completion_condition[world.player] = lambda state: state.has_from_list_unique(Consoles, world.player,  len(Consoles)) and state.can_reach_location("Victory", world.player)

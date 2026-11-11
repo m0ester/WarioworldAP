@@ -113,6 +113,12 @@ class WwWorld(World):
             adjusted_classification = IC.filler
         return adjusted_classification
 
+    def set_console_classification(self, name: str):
+        adjusted_classification = None
+        if self.options.goal.value in {1, 2}:
+            adjusted_classification = IC.progression
+        return adjusted_classification
+
     def create_item(self, name):
         return create_item(self, name)
 
@@ -140,7 +146,6 @@ class WwWorld(World):
             "goal": self.options.goal.value,
             "endingtype":   self.options.endingtype.value,
             "ring_link":    self.options.ring_link.value,
-            #"ring_link_msgs":   self.options.ring_link_msgs.value,
         }
 
     def generate_early(self) -> None:

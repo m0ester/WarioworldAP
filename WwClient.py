@@ -9,7 +9,7 @@ from NetUtils import ClientStatus
 from typing import Optional, Any
 from CommonClient import gui_enabled, logger, server_loop
 from NetUtils import NetworkItem
-from .gamedata import NET_TABLE, CHECK_TABLE, FILLER_TABLE, Bosses_h, Spriteling
+from .gamedata import NET_TABLE, CHECK_TABLE, FILLER_TABLE, Bosses_h, Spriteling, Consoles
 from .Items import LOOKUP_ID_TO_NAME
 #from .Locations import LOOKUP_NAME_TO_ID, WwLocation
 from . import Patches
@@ -109,7 +109,6 @@ class WwContext(CommonContext):
         super().__init__(server_address, password)
         self.spritelings = 0
         self.slotdata = None
-        self.items_receivedd: list[NetworkItem] =[]
         self.dolphin_sync_task: Optional[asyncio.Task[None]] = None
         self.dolphin_status: str = CONNECTION_INITIAL
         self.awaiting_rom: bool = False

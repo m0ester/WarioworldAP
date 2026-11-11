@@ -1,6 +1,6 @@
 from typing import Optional
 from BaseClasses import Item, ItemClassification as IC
-from .gamedata import ITEM_TABLE, FILLER_TABLE, NET_TABLE, Spriteling, Treasure, BossMedal, StageDoor, Junk, Trap, RedDiamond, StatuePart
+from .gamedata import ITEM_TABLE, FILLER_TABLE, NET_TABLE, Spriteling, Treasure, BossMedal, StageDoor, Junk, Trap, RedDiamond, StatuePart, Consoles
 
 "logic to set progression value of spritelings depending on settings"
 "logic to give player a fixed amount of big keys depending on big keys set"
@@ -40,6 +40,8 @@ def create_item(world, name):
     if name in ITEM_TABLE:
         if isinstance(ITEM_TABLE[name], Spriteling):
             return WwItem(name, world.player, ITEM_TABLE[name], world.set_spriteling_classification(name))
+        elif name in Consoles:
+            return WwItem(name, world.player, ITEM_TABLE[name], world.set_console_classification(name))
         else:
             return WwItem(name, world.player, ITEM_TABLE[name], ITEM_TABLE[name].classification)
     raise KeyError(f"Invalid item name: {name}")
